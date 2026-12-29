@@ -1,0 +1,7 @@
+desc=Passkey Login
+desc_de=Passkey-Anmeldung
+name=Passkey
+category=webmin
+longdesc=Confirm the second login factor by touching a security key, with the existing one-time codes as fallback.
+longdesc_de=Bestätigt den zweiten Faktor bei der Anmeldung durch Berühren eines Sicherheitsschlüssels, mit den vorhandenen Einmalcodes als Reserve.
+version=0.1.3
