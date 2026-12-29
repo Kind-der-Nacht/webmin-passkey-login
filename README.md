@@ -85,7 +85,7 @@ Users with access to the module can manage their own keys. Changing the settings
 | | |
 |---|---|
 | Automated, simulated key in Chromium | Debian 13, Webmin 2.690, Authentic Theme 26.90: login, attacks on the login check, permissions, updates, removal, turning off in an emergency, reverse proxy |
-| By hand, hardware security key | Firefox and Chrome on the desktop, directly and through a tunnel; Chrome on Android with NFC |
+| By hand, hardware security key | Debian 12 and 13: Firefox and Chrome on the desktop, directly and through a tunnel; Chrome on Android with NFC |
 
 Not tested: a path prefix such as `/webmin/` at the proxy, Safari, iPhone and iPad, other browsers on Android, passkeys stored on a device, upgrading Webmin while the module is enabled, users in LDAP or SQL databases, other themes and systems.
 
