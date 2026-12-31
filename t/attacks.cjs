@@ -8,7 +8,7 @@ const ok=(n,v,i)=>{console.log((v?'ok     ':'NOT OK ')+n+(i?'  ['+i+']':''));if(
 const b=s=>Buffer.from(s).toString('base64url'),sha=s=>cr.createHash('sha256').update(s).digest();
 const {privateKey:k,publicKey:pub}=cr.generateKeyPairSync('ec',{namedCurve:'P-256'}),k2=cr.generateKeyPairSync('ec',{namedCurve:'P-256'}).privateKey;
 const raw=cr.randomBytes(48),jwk=pub.export({format:'jwk'}),O='https://webmin.test:10000';
-const req=(p,body,o={})=>new Promise(r=>{const q=https.request({host:'127.0.0.1',port:10000,path:p,method:o.m||'POST',rejectUnauthorized:false,headers:{Host:'webmin.test:10000',Referer:O+'/',Cookie:o.c||'testing=1','Content-Type':'application/x-www-form-urlencoded','Content-Length':Buffer.byteLength(body||'')}},s=>{let d='';s.on('data',c=>d+=c).on('end',()=>r({h:s.headers,d,st:s.statusCode,sid:(String(s.headers['set-cookie']).match(/sid=([0-9a-f]{8,})/)||[])[1]}))});q.end(body)});
+const req=(p,body,o={})=>new Promise(r=>{const q=https.request({host:'127.0.0.1',port:10000,path:p,method:o.m||'POST',rejectUnauthorized:false,headers:{Host:'webmin.test:10000',Referer:O+'/',Cookie:o.c||'testing=1','Content-Type':'application/x-www-form-urlencoded','User-Agent':'Mozilla/5.0','Content-Length':Buffer.byteLength(body||'')}},s=>{let d='';s.on('data',c=>d+=c).on('end',()=>r({h:s.headers,d,st:s.statusCode,sid:(String(s.headers['set-cookie']).match(/sid=([0-9a-f]{8,})/)||[])[1]}))});q.end(body)});
 const json=async u=>JSON.parse((await req('/passkey/challenge.cgi','user='+u)).d);
 let n=10;const u32=v=>{const t=Buffer.alloc(4);t.writeUInt32BE(v);return t};
 const tok=async(o={})=>{const cd=o.raw||JSON.stringify({type:o.type||'webauthn.get',challenge:o.chal||(await json('root')).challenge,origin:o.origin||O,crossOrigin:!!o.cross});
